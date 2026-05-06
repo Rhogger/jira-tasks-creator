@@ -28,8 +28,15 @@ Esta skill automatiza a criação de tarefas no Jira, garantindo que elas sigam 
    - **Título**: Formate o título conforme o `Title Pattern`.
    - **Descrição**: Utilize o `Description Template` preenchendo as lacunas.
    - **Metadados**: Defina Issue Type, Priority, Assignee e Labels de acordo com as regras do template.
-5. **Criação**: Utilize a ferramenta `mcp-atlassian` para criar o ticket.
-6. **Confirmação**: Informe ao usuário a chave do ticket criado e o link (se disponível).
+5. **Criação e Tratamento de Anexos**:
+   - Utilize a ferramenta `mcp-atlassian` para criar o ticket básico.
+   - **Tratamento de Imagens (Links)**: Se o usuário fornecer links de imagens:
+     1. Crie um diretório temporário (ex: `./temp_attachments`).
+     2. Baixe as imagens para este diretório utilizando comandos de shell (ex: `curl -o`).
+     3. Utilize `mcp-atlassian` passando os caminhos dos arquivos locais no parâmetro `attachments`.
+     4. **IMPORTANTE**: Após o sucesso (ou falha crítica) do anexo, exclua o diretório temporário e os arquivos baixados.
+   - **Imagens Locais**: Se os arquivos já estiverem no workspace, anexe-os diretamente e não os exclua.
+6. **Confirmação**: Informe ao usuário a chave do ticket, confirme o envio dos anexos e limpe o ambiente temporário.
 
 ## Referências Úteis
 

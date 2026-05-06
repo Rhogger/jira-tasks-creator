@@ -31,6 +31,10 @@ Lista de labels ou componentes padrão por tipo de tarefa.
 - `Bug`: `bug, urgent`
 - `Feature`: `enhancement, frontend`
 
+## Anexos e Imagens
+- **Bugs**: Sempre solicitar ou anexar prints/logs se disponíveis.
+- **Formato**: Preferencialmente PNG ou JPEG para evidências visuais.
+
 ## Padrão de Descrição (Description Pattern)
 Template em Markdown para o campo de descrição.
 
