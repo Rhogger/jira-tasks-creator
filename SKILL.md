@@ -1,0 +1,36 @@
+---
+name: jira-tasks-creator
+description: Cria tarefas no Jira seguindo padrões pré-definidos de projeto (Epics, tipos, títulos, prioridades, etc.) usando o MCP Atlassian. Use quando o usuário solicitar a criação de um ticket ou tarefa para o Jira da equipe.
+---
+
+# Jira Tasks Creator
+
+Esta skill automatiza a criação de tarefas no Jira, garantindo que elas sigam os padrões estabelecidos pela equipe (nomenclatura, descrição, categorias, etc.).
+
+## Pré-requisitos e Segurança
+
+**⚠️ Validação Obrigatória**: Antes de iniciar qualquer tarefa, verifique se as ferramentas do MCP Atlassian estão disponíveis (`mcp-atlassian`).
+
+1. Se as ferramentas **NÃO** estiverem visíveis no seu contexto:
+   - Informe ao usuário que o MCP Atlassian não está configurado.
+   - Instrua-o a rodar o script de setup da skill: `bash scripts/setup-mcp.sh`.
+   - **CANCELE** a operação atual imediatamente. Não tente simular a criação.
+2. Se o usuário informar erro de autenticação (401/403):
+   - Instrua-o a revisar as credenciais em `~/dev/mcps/settings.json`.
+   - **CANCELE** a operação.
+
+## Workflow
+
+1. **Validação de MCP**: Verifique a disponibilidade das ferramentas Atlassian.
+2. **Leitura de Configuração**: Leia o arquivo `references/jira-template.md` para entender os padrões do projeto.
+3. **Coleta de Informações**: Analise o pedido do usuário. Se faltarem informações essenciais que não possuem padrão definido (ex: detalhes específicos da tarefa), pergunte ao usuário.
+4. **Mapeamento de Padrões**:
+   - **Título**: Formate o título conforme o `Title Pattern`.
+   - **Descrição**: Utilize o `Description Template` preenchendo as lacunas.
+   - **Metadados**: Defina Issue Type, Priority, Assignee e Labels de acordo com as regras do template.
+5. **Criação**: Utilize a ferramenta `mcp-atlassian` para criar o ticket.
+6. **Confirmação**: Informe ao usuário a chave do ticket criado e o link (se disponível).
+
+## Referências Úteis
+
+- [jira-template.md](references/jira-template.md): Contém todos os padrões de Epics, tipos, títulos, prioridades e descrições.
