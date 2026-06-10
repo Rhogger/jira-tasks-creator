@@ -7,6 +7,13 @@ description: Cria tarefas no Jira seguindo padrões pré-definidos de projeto (E
 
 Esta skill automatiza a criação de tarefas no Jira, garantindo que elas sigam os padrões estabelecidos pela equipe (nomenclatura, descrição, categorias, etc.).
 
+## Diretrizes de Operação
+
+- **Apenas Registro**: Esta skill deve apenas criar a tarefa no Jira. **NUNCA** tente corrigir o problema listado na tarefa a ser criada.
+- **Metadados Obrigatórios**: A tarefa deve sempre ter os metadados configurados (Assignee, Epic, Priority, etc.). Se não tiver certeza de algum valor, **pergunte ao usuário** antes de criar.
+- **Separação por Projeto/Repo**: Se houver tarefas para diferentes projetos ou repositórios, elas devem ser tratadas e agrupadas separadamente.
+- **Formatação de Listas**: O Jira não utiliza o markdown tradicional para listas de tarefas. Use obrigatoriamente o formato `[] <texto>` e **NUNCA** `- [] <texto>` ou `- <texto>`.
+
 ## Pré-requisitos e Segurança
 
 **⚠️ Validação Obrigatória**: Antes de iniciar qualquer tarefa, verifique se as ferramentas do MCP Atlassian estão disponíveis (`mcp-atlassian`).

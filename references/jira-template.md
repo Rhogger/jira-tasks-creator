@@ -43,8 +43,8 @@ Template em Markdown para o campo de descrição.
 [Descreva o porquê desta tarefa]
 
 ## Requisitos / Critérios de Aceite
-- [ ] Item 1
-- [ ] Item 2
+[] Item 1
+[] Item 2
 
 ## Notas Adicionais
 [Qualquer outra informação relevante]
